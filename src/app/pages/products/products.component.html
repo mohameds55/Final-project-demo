@@ -1,0 +1,50 @@
+<div class="products">
+    <div class="container">
+        <div class="d-flex justify-content-end mb-3">
+            <div class="">
+                <button class="btn btn-primary" (click)="openProductModal()">Add Product</button>
+            </div>
+        </div>
+        <table class="table table-responsive">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of products">
+                    <td>
+                        <div class="d-flex justify-content-center">
+                            <div class="product-image-container">
+                                <img [src]="product.image" alt="{{ product.title }}" />
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <strong class="text-container" [tooltip]="product.title">{{ product.title }}</strong>
+                    </td>
+                    <td>
+                        <div class="text-container" [tooltip]="product.description">
+                            {{ product.description }}
+                        </div>
+                    </td>
+                    <td>{{ product.price | currency }}</td>
+                    <td>
+                        <div class="actions">
+                            <a role="button" class="text-secondary" (click)="openProductModal(product)">
+                                <i class="ri-pencil-line"></i>
+                            </a>
+                            <a role="button" class="text-danger" (click)="deleteProduct(product.id)">
+                                <i class="ri-delete-bin-line"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

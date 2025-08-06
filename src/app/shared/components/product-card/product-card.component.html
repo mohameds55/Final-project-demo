@@ -1,0 +1,10 @@
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="img-container">
+            <img [src]="product.image" alt="{{ product.title }}" />
+        </div>
+        <h2 class="product-title">{{ product.title }}</h2>
+        <p class="product-description">{{ product.description }}</p>
+        <p class="product-price">Price: {{ product.price | currency }}</p>
+    </div>
+</div>

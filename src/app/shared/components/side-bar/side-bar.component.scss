@@ -1,0 +1,82 @@
+// @import "../../../../assets/colors/colors.scss";
+
+.sidebar {
+  left: 0;
+  top: 50px;
+  background-color: #fff;
+  border-right: 1px solid var(--spliting-line, #e4e4e4);
+  z-index: 9;
+  position: fixed;
+  overflow-y: scroll;
+  height: calc(100% - 50px);
+  .navbar-nav {
+    padding-top: 24px;
+    width: 100px;
+    align-items: center;
+    .nav-item {
+      border-radius: 8px;
+      margin-bottom: 12px;
+      .nav-link {
+        padding: 12px 6px;
+        width: 77px;
+        i {
+          font-size: 20px;
+        }
+        span {
+          display: block;
+        }
+
+        font-size: 10px;
+        font-weight: 500;
+        color: #828487;
+        border-radius: 8px;
+
+        &.active,
+        &:hover {
+          background: black;
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+@media (max-width: 575px) {
+  .sidebar {
+    top: 101px;
+    .navbar-nav {
+      // padding: 10px;
+      width: 60px;
+      .nav-item {
+        .nav-link {
+          padding: 0;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          span {
+            display: none;
+          }
+          i {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.custom-sidebar {
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #bbbbbb;
+    border-radius: 15px;
+  }
+}
